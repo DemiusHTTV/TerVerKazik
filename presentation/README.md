@@ -24,4 +24,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory presentation
 
 Основной текст и заголовки набраны локальным Noto Serif с кириллицей. Noto Sans используется для нижних аннотаций и отдельных подписей, математический набор выполняет KaTeX. Лицензии включены в папки зависимостей.
 
-Письменный доклад и сценарий выступления находятся в корне проекта.
+Письменный доклад, сценарий выступления и исходные статьи находятся в папке `articles/` в корне проекта.
+
+## GitHub Pages
+
+В настройках репозитория откройте **Settings → Pages** и выберите **GitHub Actions** в поле **Source**. Workflow [pages.yml](../.github/workflows/pages.yml) запускается при push в `master`. Его также можно запустить вручную через **Actions → Deploy presentation to GitHub Pages → Run workflow**.
+
+На сайт загружается папка `presentation/`. Ее `index.html` открывается по основному адресу Pages.

@@ -103,7 +103,7 @@ body { background: white; }
 .rules { padding-left: 32px; margin: 12px 0 35px; }
 .rules li { margin-bottom: 12px; }
 .card-context { display: flex; flex-wrap: wrap; gap: 36px; margin-bottom: 25px; padding: 14px 0; border-block: 2px solid var(--line); }
-.card-context strong { margin-left: 12px; color: var(--blue); }
+
 .reveal table { width: 100%; border-collapse: collapse; margin: 25px 0 31px; font-size: 27px; }
 .reveal th, .reveal td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
 .reveal thead th { color: var(--blue); }
@@ -125,4 +125,118 @@ body { background: white; }
 @media print {
   .reveal .slides section { break-inside: avoid; }
   .reveal .slides section .annotation { color: var(--annotation); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal:not(.overview) .slides section.present .motion-sequence > * {
+    animation: mark-appears 400ms cubic-bezier(.2, .75, .3, 1) both;
+    animation-delay: calc(var(--step, 0) * 90ms);
+  }
+  .motion-sequence > :nth-child(2) { --step: 1; }
+  .motion-sequence > :nth-child(3) { --step: 2; }
+  .motion-sequence > :nth-child(4) { --step: 3; }
+  .motion-sequence > :nth-child(5) { --step: 4; }
+  .motion-sequence > :nth-child(6) { --step: 5; }
+
+}
+@keyframes mark-appears {
+  from { opacity: 0; transform: translateY(12px) scale(.91); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.roulette-demo {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  gap: 42px;
+}
+.roulette-demo .outcomes { gap: 24px; }
+.roulette-wheel {
+  position: relative;
+  width: 270px;
+  aspect-ratio: 1;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #eaf0ff;
+}
+.roulette-rotor {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 25%, #abc1ee 25.5% 29%, transparent 29.5%),
+    conic-gradient(from -4.865deg, #20704d 0 9.73deg, transparent 9.73deg),
+    repeating-conic-gradient(from 4.865deg, #a5223a 0 9.7297deg, #172845 9.7297deg 19.45946deg);
+}
+.roulette-zero {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font: 16px/1 "Noto Sans", sans-serif;
+}
+.roulette-orbit {
+  position: absolute;
+  inset: 20px;
+}
+.roulette-orbit span {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50% 0;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: white;
+}
+.card-hand { display: flex; align-items: center; gap: 12px; }
+.card-hand > span:first-child { margin-right: 10px; }
+.playing-card {
+  display: flex;
+  box-sizing: border-box;
+  width: 66px;
+  height: 94px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: 27px/1 "Noto Serif", serif;
+}
+.playing-card i { font: 29px/1 Georgia, serif; }
+.red-card { color: #a5223a; }
+.card-back {
+  background: repeating-linear-gradient(45deg, var(--blue) 0 3px, var(--tint) 3px 6px);
+  box-shadow: inset 0 0 0 5px white;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal:not(.overview) section.present .roulette-rotor {
+    animation: wheel-spin 2.4s cubic-bezier(.15, .55, .25, 1) both;
+  }
+  .reveal:not(.overview) section.present .roulette-orbit {
+    animation: ball-roll 2.7s cubic-bezier(.12, .62, .25, 1) both;
+  }
+  .reveal:not(.overview) section.present .playing-card {
+    animation: deal-card 440ms cubic-bezier(.2, .75, .3, 1) both;
+  }
+  .reveal section.present .card-hand:first-child .playing-card:nth-child(3) { animation-delay: 240ms; }
+  .reveal section.present .card-hand:nth-child(2) .playing-card:nth-child(2) { animation-delay: 120ms; }
+  .reveal section.present .card-hand:nth-child(2) .playing-card:nth-child(3) { animation-delay: 360ms; }
+}
+@keyframes wheel-spin {
+  from { transform: rotate(610deg); }
+  to { transform: rotate(0); }
+}
+@keyframes ball-roll {
+  from { transform: rotate(-1110deg); }
+  to { transform: rotate(0); }
+}
+@keyframes deal-card {
+  from { opacity: 0; transform: translate(32px, -20px) rotate(12deg) scale(.9); }
+  to { opacity: 1; transform: translate(0) rotate(0) scale(1); }
 }

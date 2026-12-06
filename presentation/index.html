@@ -28,7 +28,7 @@
       <section class="opening">
         <div class="slide-content">
           <h2>Пять раз подряд выпало черное</h2>
-          <div class="streak" aria-label="Пять черных исходов и один неизвестный"><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><b>?</b></div>
+          <div class="streak motion-sequence" aria-label="Пять черных исходов и один неизвестный"><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><b>?</b></div>
 <p class="prompt">Стал ли шанс красного выше?</p>
         </div>
         <p class="annotation">Считаем колесо честным, а вращения независимыми.</p>
@@ -37,15 +37,21 @@
       <section>
         <div class="slide-content">
           <h2>Как посчитать шанс красного</h2>
-          <div class="outcomes">
+          <div class="roulette-demo">
+            <div class="roulette-wheel" role="img" aria-label="Схематичное европейское колесо. В примере шарик останавливается на нуле">
+              <div class="roulette-rotor" aria-hidden="true"><span class="roulette-zero">0</span></div>
+              <div class="roulette-orbit" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="outcomes">
   <div><strong>18</strong><span>красных</span></div>
   <div><strong>18</strong><span>черных</span></div>
   <div><strong>1</strong><span>зеленый ноль</span></div>
-</div>
+            </div>
+          </div>
 <div class="equation" data-tex="P(A)=\frac{18}{37}\approx48{,}65\%,\qquad P(\overline A)=1-\frac{18}{37}=\frac{19}{37}">P(A)=\frac{18}{37}\approx48{,}65\%,\qquad P(\overline A)=1-\frac{18}{37}=\frac{19}{37}</div>
 <p>Событие <i>A</i> означает, что выпало красное.</p>
         </div>
-        <p class="annotation">Европейское колесо с одним нулем, стандартная ставка на красное. Источник 1.</p>
+        <p class="annotation">Шарик показан на нуле для примера. Расчет относится к стандартной ставке на красное. Источник 1.</p>
         <aside class="notes">Выступающий 1, 0:45–2:10 вместе со следующими двумя слайдами. Всего 18 + 18 + 1 = 37 равновероятных секторов. Красный сектор дает выигрыш. Событие «не A» объединяет 18 черных и один зеленый. Можно сложить их вероятности, потому что один шарик не попадает в два сектора одновременно.</aside>
       </section>
       <section>
@@ -76,7 +82,7 @@
           <p>Испытание – одно вращение. Успех – красное.</p>
 <div class="equation" data-tex="p=\frac{18}{37},\qquad q=1-p=\frac{19}{37}">p=\frac{18}{37},\qquad q=1-p=\frac{19}{37}</div>
 <h3>Один из возможных порядков</h3>
-<div class="sequence" aria-label="Красное, красное, три неуспеха"><b>К</b><b>К</b><span>×</span><span>×</span><span>×</span></div>
+<div class="sequence motion-sequence" aria-label="Красное, красное, три неуспеха"><b>К</b><b>К</b><span>×</span><span>×</span><span>×</span></div>
 <div class="equation" data-tex="P(\text{этот порядок})=p\cdot p\cdot q\cdot q\cdot q=p^2q^3">P(\text{этот порядок})=p\cdot p\cdot q\cdot q\cdot q=p^2q^3</div>
         </div>
         <p class="annotation">Схема Бернулли применима при независимых испытаниях с постоянной вероятностью успеха.</p>
@@ -96,7 +102,7 @@
         <div class="slide-content">
           <h2>Мартингейл с пятью попытками</h2>
           <p>После проигрыша удваиваем ставку. После первого выигрыша останавливаемся.</p>
-<div class="sequence stakes"><b>1</b><b>2</b><b>4</b><b>8</b><b>16</b></div>
+<div class="sequence stakes motion-sequence"><b>1</b><b>2</b><b>4</b><b>8</b><b>16</b></div>
 <div class="paired"><div><strong>+1</strong><span>если выиграли хотя бы раз</span></div><div><strong>−31</strong><span>если проиграли все пять раз</span></div></div>
         </div>
         <p class="annotation">Все пять ставок сделаны на красное в одной и той же европейской рулетке. Источник 1.</p>
@@ -149,8 +155,19 @@
       </section>
       <section>
         <div class="slide-content">
-          <h2>Блэкджек. Откуда берутся 30 карт из 49</h2>
-          <div class="card-context"><span>Карты игрока <strong>10 и 6</strong></span><span>Открытая карта дилера <strong>5</strong></span></div>
+          <h2>Блэкджек. Почему 30 карт из 49</h2>
+          <div class="card-context">
+            <div class="card-hand" aria-label="У игрока десятка пик и шестерка червей">
+              <span>Игрок</span>
+              <span class="playing-card" aria-hidden="true"><b>10</b><i>♠</i></span>
+              <span class="playing-card red-card" aria-hidden="true"><b>6</b><i>♥</i></span>
+            </div>
+            <div class="card-hand" aria-label="У дилера открыта пятерка треф, вторая карта закрыта">
+              <span>Дилер</span>
+              <span class="playing-card" aria-hidden="true"><b>5</b><i>♣</i></span>
+              <span class="playing-card card-back" aria-hidden="true"></span>
+            </div>
+          </div>
 <p>У игрока 16 очков. Перебор дают оставшиеся шестерки, семерки, восьмерки, девятки и карты на 10 очков.</p>
 <div class="equation" data-tex="P(\text{перебор}\mid\text{видны }10,6,5)=\frac{3+4+4+4+15}{52-3}=\frac{30}{49}\approx61{,}22\%">P(\text{перебор}\mid\text{видны }10,6,5)=\frac{3+4+4+4+15}{52-3}=\frac{30}{49}\approx61{,}22\%</div>
         </div>

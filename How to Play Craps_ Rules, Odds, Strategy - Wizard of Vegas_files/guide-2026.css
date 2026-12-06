@@ -1,0 +1,185 @@
+/* Guide pages (guides/guide.php): author byline.
+ * Photo or initials on the left, "By <name>" over "Updated <date> . N min read".
+ * The old .secondry-heading-date rule in style25082017.css (position:relative; left:52px; top:-35px)
+ * pushed the name and date up behind the H1, so it is reset here.
+ * Colours come from the redesign variables, so the dark theme follows on its own.
+ */
+.guide-detail .guide-byline .guide-byline-text {
+  position: static;
+  left: auto;
+  top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--wov-muted);
+}
+.guide-detail .guide-byline .guide-byline-name {
+  font-size: 15px;
+  color: var(--wov-ink);
+}
+.guide-detail .guide-byline .guide-byline-name a {
+  font-weight: 700;
+  color: var(--wov-ink);
+  text-decoration: none;
+}
+.guide-detail .guide-byline .guide-byline-name a:hover {
+  color: var(--wov-red);
+}
+.guide-detail .guide-byline .guide-byline-meta .fa {
+  margin-right: 5px;
+  opacity: .75;
+}
+.guide-detail .guide-byline .guide-byline-meta .guide-byline-sep {
+  margin: 0 8px;
+  opacity: .6;
+}
+.guide-detail .guide-byline .guide-byline-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 17px;
+}
+.guide-detail .guide-byline .guide-byline-avatar.has-photo {
+  background: none;
+  overflow: hidden;
+  border: 1px solid var(--wov-line);
+}
+.guide-detail .guide-byline .guide-byline-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 480px) {
+  .guide-detail .guide-byline .guide-byline-meta .guide-byline-sep {
+    margin: 0 5px;
+  }
+}
+
+/* Guides list (guides/guides.php): intro, card grid by section, surveys band */
+.guides26 {
+  padding: 0 30px 20px;
+}
+.guides26 .g26-intro {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--wov-ink);
+}
+.guides26 .g26-intro2,
+.guides26 .g26-more {
+  margin: 0 0 8px;
+  line-height: 1.6;
+  color: var(--wov-muted);
+}
+.guides26 .g26-more {
+  margin-top: 20px;
+}
+.guides26 .g26-h {
+  margin: 28px 0 14px;
+  padding-left: 12px;
+  border-left: 4px solid var(--wov-red);
+  font-family: var(--wov-display);
+  font-size: 22px;
+  line-height: 1.2;
+}
+.guides26 .g26-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 16px;
+}
+.guides26 .g26-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--wov-surface, #fff);
+  border: 1px solid var(--wov-line);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: box-shadow .15s, transform .15s;
+}
+.guides26 .g26-card:hover {
+  box-shadow: 0 6px 18px rgba(20, 27, 45, .12);
+  transform: translateY(-2px);
+}
+.guides26 .g26-card img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+.guides26 .g26-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+}
+.guides26 .g26-body strong {
+  font-family: var(--wov-display);
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--wov-ink);
+}
+.guides26 .g26-card:hover strong {
+  color: var(--wov-red);
+}
+.guides26 .g26-summary {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--wov-muted);
+}
+.guides26 .g26-tag {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #15803d;
+  background: rgba(21, 128, 61, .1);
+  border-radius: 999px;
+}
+.guides26 .g26-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 30px 0 0;
+  padding: 16px 18px;
+  background: var(--wov-surface-2, var(--wov-ground));
+  border-radius: 10px;
+}
+.guides26 .g26-band p {
+  max-width: 520px;
+  margin: 0;
+  line-height: 1.55;
+}
+.guides26 a.g26-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #fff;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--wov-red);
+  border-radius: 8px;
+}
+.guides26 a.g26-btn:hover {
+  color: #fff;
+  background: var(--wov-red-dark);
+}
+@media (max-width: 767px) {
+  .guides26 {
+    padding: 0 12px 16px;
+  }
+  .guides26 .g26-card img {
+    height: 170px;
+  }
+}

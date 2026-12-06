@@ -1,0 +1,128 @@
+@font-face {
+  font-family: "Noto Serif";
+  src: url("assets/fonts/NotoSerif-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif";
+  src: url("assets/fonts/NotoSerif-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/fonts/NotoSans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  --ink: #122347;
+  --blue: #153fa4;
+  --line: #b6c6ed;
+  --tint: #eaf0ff;
+  --annotation: #505a68;
+  --r-background-color: #fff;
+  --r-controls-color: var(--blue);
+  --r-progress-color: var(--blue);
+}
+body { background: white; }
+.reveal {
+  font: 32px/1.36 "Noto Serif", Georgia, serif;
+  color: var(--ink);
+  background: white;
+}
+.reveal .slides { text-align: left; }
+.reveal .slides section {
+  box-sizing: border-box;
+  min-height: 720px;
+  padding: 48px 80px 105px;
+}
+.reveal .slides section.cover { padding-top: 114px; }
+.reveal .slides section.opening { padding-top: 102px; }
+.reveal .slide-content { max-width: 1080px; }
+.reveal h1, .reveal h2, .reveal h3 {
+  color: var(--blue);
+  font-weight: 700;
+  line-height: 1.12;
+}
+.reveal h1 { font-size: 98px; max-width: 970px; letter-spacing: -.055em; }
+.reveal h2 { font-size: 56px; max-width: 1080px; margin-bottom: 36px; letter-spacing: -.035em; }
+.reveal h3 { font-size: 32px; margin: 20px 0 12px; }
+.reveal p { margin: 0 0 20px; }
+.reveal strong { font-weight: 700; }
+.reveal .subtitle { font-size: 41px; max-width: 800px; margin: 24px 0 68px; }
+.reveal .roles { font-size: 24px; line-height: 1.8; }
+.roles strong { color: var(--blue); display: inline-block; min-width: 220px; }
+.reveal .prompt { font-size: 43px; margin-top: 34px; }
+.streak { display: flex; align-items: center; gap: 30px; margin: 42px 0; font-size: 72px; line-height: 1; }
+.streak b { color: var(--blue); width: 74px; text-align: center; border-bottom: 4px solid var(--blue); padding-bottom: 7px; }
+.outcomes, .paired, .dice-columns {
+  display: grid;
+  gap: 42px;
+  margin: 28px 0 34px;
+}
+.outcomes { grid-template-columns: repeat(3, 1fr); }
+.paired, .dice-columns { grid-template-columns: repeat(2, 1fr); }
+.outcomes > div, .paired > div, .dice-columns > div {
+  padding: 12px 0 15px;
+  border-top: 2px solid var(--line);
+}
+.outcomes strong, .paired strong {
+  display: block;
+  font-size: 65px;
+  line-height: 1.1;
+  color: var(--blue);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.outcomes span, .paired span { display: block; margin-top: 8px; }
+.equation {
+  color: var(--blue);
+  font-size: 31px;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+}
+.equation .katex-display { margin: 0; }
+.equation .katex-display > .katex { text-align: left; }
+.sequence {
+  display: flex;
+  gap: 15px;
+  margin: 18px 0 24px;
+  color: var(--blue);
+  font-family: "Noto Sans", sans-serif;
+}
+.sequence > * {
+  display: grid;
+  place-items: center;
+  min-width: 68px;
+  height: 58px;
+  border: 2px solid var(--line);
+}
+.sequence b { background: var(--tint); }
+.sequence.stakes { margin: 26px 0 34px; }
+.dice-columns p { font-family: "Noto Sans", sans-serif; font-size: 29px; line-height: 1.6; }
+.dice-columns strong { color: var(--blue); font-size: 41px; }
+.rules { padding-left: 32px; margin: 12px 0 35px; }
+.rules li { margin-bottom: 12px; }
+.card-context { display: flex; flex-wrap: wrap; gap: 36px; margin-bottom: 25px; padding: 14px 0; border-block: 2px solid var(--line); }
+.card-context strong { margin-left: 12px; color: var(--blue); }
+.reveal table { width: 100%; border-collapse: collapse; margin: 25px 0 31px; font-size: 27px; }
+.reveal th, .reveal td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
+.reveal thead th { color: var(--blue); }
+.reveal .takeaway { font-size: 36px; color: var(--blue); font-weight: 700; }
+.reveal .annotation {
+  font: 19px/1.4 "Noto Sans", sans-serif;
+  color: var(--annotation);
+  position: absolute;
+  left: 80px;
+  right: 120px;
+  bottom: 42px;
+  margin: 0;
+}
+.reveal .sources { padding-left: 37px; font-size: 27px; }
+.reveal .sources li { margin-bottom: 23px; }
+.reveal a { color: var(--blue); text-underline-offset: .15em; }
+.reveal .sources a { font: 19px/1.4 "Noto Sans", sans-serif; overflow-wrap: anywhere; }
+.reveal .slide-number { font: 16px/1.2 "Noto Sans", sans-serif; color: var(--blue); background: white; }
+@media print {
+  .reveal .slides section { break-inside: avoid; }
+  .reveal .slides section .annotation { color: var(--annotation); }
+}

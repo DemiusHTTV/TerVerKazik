@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Математика казино</title>
+  <link rel="stylesheet" href="assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/reveal/dist/reveal.js"></script>
+  <script defer src="assets/reveal/plugin/notes/notes.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="cover">
+        <div class="slide-content">
+          <h1>Математика казино</h1>
+          <p class="subtitle">Как теория вероятностей объясняет азартные игры</p>
+<p class="roles"><strong>Трубачев Дмитрий</strong> </p> 
+<p class="roles"> <strong>Бузинаев Александр</strong ></p>
+        </div>
+        
+        <aside class="notes">Выступающий 1. Назовите тему и представьте обоих выступающих. Центральный вопрос – как по правилам вычислить шанс выигрыша и понять средний результат ставки. Сразу перейдите к вопросу залу.</aside>
+      </section>
+      <section class="opening">
+        <div class="slide-content">
+          <h2>Пять раз подряд выпало черное</h2>
+          <div class="streak motion-sequence" aria-label="Пять черных исходов и один неизвестный"><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span><b>?</b></div>
+<p class="prompt">Стал ли шанс красного выше?</p>
+        </div>
+        <p class="annotation">Считаем колесо честным, а вращения независимыми.</p>
+        <aside class="notes">Выступающий 1, 0:00–0:45. Спросите, кто поставил бы теперь на красное. Дайте залу несколько секунд. Ответ появится после расчета серии. Второй вопрос доклада – можно ли выигрывать в большинстве серий и при этом в среднем терять деньги.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Как посчитать шанс красного</h2>
+          <div class="roulette-demo">
+            <div class="roulette-wheel" role="img" aria-label="Схематичное европейское колесо. В примере шарик останавливается на нуле">
+              <div class="roulette-rotor" aria-hidden="true"><span class="roulette-zero">0</span></div>
+              <div class="roulette-orbit" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="outcomes">
+  <div><strong>18</strong><span>красных</span></div>
+  <div><strong>18</strong><span>черных</span></div>
+  <div><strong>1</strong><span>зеленый ноль</span></div>
+            </div>
+          </div>
+<div class="equation" data-tex="P(A)=\frac{18}{37}\approx48{,}65\%,\qquad P(\overline A)=1-\frac{18}{37}=\frac{19}{37}">P(A)=\frac{18}{37}\approx48{,}65\%,\qquad P(\overline A)=1-\frac{18}{37}=\frac{19}{37}</div>
+<p>Событие <i>A</i> означает, что выпало красное.</p>
+        </div>
+        <p class="annotation">Шарик показан на нуле для примера. Расчет относится к стандартной ставке на красное. Источник 1.</p>
+        <aside class="notes">Выступающий 1, 0:45–2:10 вместе со следующими двумя слайдами. Всего 18 + 18 + 1 = 37 равновероятных секторов. Красный сектор дает выигрыш. Событие «не A» объединяет 18 черных и один зеленый. Можно сложить их вероятности, потому что один шарик не попадает в два сектора одновременно.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Как из шансов получить средний результат</h2>
+          <div class="paired"><div><strong>+1</strong><span>если выпало красное</span></div><div><strong>−1</strong><span>при черном или нуле</span></div></div>
+<div class="equation" data-tex="E(X)=(+1)\cdot\frac{18}{37}+(-1)\cdot\frac{19}{37}=-\frac{1}{37}">E(X)=(+1)\cdot\frac{18}{37}+(-1)\cdot\frac{19}{37}=-\frac{1}{37}</div>
+<p>В среднем теряем <strong>2,70%</strong> от поставленной суммы.</p>
+        </div>
+        
+        <aside class="notes">Выступающий 1. X – чистый результат одной ставки, E(X) – его математическое ожидание. При выигрыше ставка возвращается отдельно. При проигрыше теряется вся единица. Для наглядности представьте 37 равновероятных долей: 18 дают +1 и 19 дают −1. Складываем взвешенные результаты. Число 2,70% – положительно выраженная средняя потеря, а исход одного вращения остается +1 или −1.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Что меняется из-за второго нуля</h2>
+          <table><thead><tr><th>Колесо</th><th>Секторы</th><th>Шанс красного</th><th>Средняя потеря</th></tr></thead>
+<tbody><tr><th>Европейское</th><td>37</td><td>18/37</td><td>2,70%</td></tr>
+<tr><th>Американское</th><td>38</td><td>18/38</td><td>5,26%</td></tr></tbody></table>
+<div class="equation" data-tex="E(X)=\frac{18-20}{38}=-\frac{2}{38}">E(X)=\frac{18-20}{38}=-\frac{2}{38}</div>
+<p>Сектор 00 добавляет еще один проигрышный исход.</p>
+        </div>
+        <p class="annotation">Сравниваем обычную ставку на красное с выплатой 1 к 1. Источник 1.</p>
+        <aside class="notes">Выступающий 1. В американской версии всего 38 секторов, из них 20 проигрышных для красного: 18 черных и два зеленых. Чистые выплаты +1 и −1 те же, поэтому ожидание (18 − 20)/38. В специальных вариантах правила возврата части ставки могут изменить это число.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Ровно два красных за пять вращений</h2>
+          <p>Испытание – одно вращение. Успех – красное.</p>
+<div class="equation" data-tex="p=\frac{18}{37},\qquad q=1-p=\frac{19}{37}">p=\frac{18}{37},\qquad q=1-p=\frac{19}{37}</div>
+<h3>Один из возможных порядков</h3>
+<div class="sequence motion-sequence" aria-label="Красное, красное, три неуспеха"><b>К</b><b>К</b><span>×</span><span>×</span><span>×</span></div>
+<div class="equation" data-tex="P(\text{этот порядок})=p\cdot p\cdot q\cdot q\cdot q=p^2q^3">P(\text{этот порядок})=p\cdot p\cdot q\cdot q\cdot q=p^2q^3</div>
+        </div>
+        <p class="annotation">Схема Бернулли применима при независимых испытаниях с постоянной вероятностью успеха.</p>
+        <aside class="notes">Выступающий 1, 2:10–3:35 вместе со следующим слайдом. p – вероятность красного, q – вероятность неуспеха, то есть черного или нуля. К означает красное, крестик означает любой неуспех. Для конкретной последовательности вероятности перемножаются, поскольку вращения независимы. Степени показывают, сколько раз встречается каждый множитель.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Сколько порядков дают два красных</h2>
+          <p>Выбираем две позиции из пяти. Для первой есть 5 вариантов, для второй – 4. Каждую пару посчитали дважды.</p>
+<div class="equation" data-tex="\binom{5}{2}=\frac{5\cdot4}{2}=10">\binom{5}{2}=\frac{5\cdot4}{2}=10</div><div class="equation" data-tex="P(X=2)=10\cdot\left(\frac{18}{37}\right)^2\cdot\left(\frac{19}{37}\right)^3\approx32{,}05\%">P(X=2)=10\cdot\left(\frac{18}{37}\right)^2\cdot\left(\frac{19}{37}\right)^3\approx32{,}05\%</div>
+<p>После пяти черных шанс красного на следующем вращении по-прежнему <strong>18/37</strong>.</p>
+        </div>
+        <p class="annotation">32,05% – вероятность ровно двух красных в серии, где порядок выпадения произвольный.</p>
+        <aside class="notes">Выступающий 1. X теперь означает количество красных за пять вращений. Две позиции «первая и третья» совпадают с парой «третья и первая». Поэтому делим на два. Все десять порядков имеют вероятность p²q³ и несовместны, значит, складываем их вероятности. Здесь n = 5, k = 2. Напомните залу первый вопрос: пять черных уже известны, впереди одно независимое вращение.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Мартингейл с пятью попытками</h2>
+          <p>После проигрыша удваиваем ставку. После первого выигрыша останавливаемся.</p>
+<div class="sequence stakes motion-sequence"><b>1</b><b>2</b><b>4</b><b>8</b><b>16</b></div>
+<div class="paired"><div><strong>+1</strong><span>если выиграли хотя бы раз</span></div><div><strong>−31</strong><span>если проиграли все пять раз</span></div></div>
+        </div>
+        <p class="annotation">Все пять ставок сделаны на красное в одной и той же европейской рулетке. Источник 1.</p>
+        <aside class="notes">Выступающий 1, 3:35–5:00 вместе со следующим слайдом. Например, если первые три ставки проиграли, а четвертую выиграли, чистый результат цикла равен 8 − 4 − 2 − 1 = 1. Если проигрываем все пять, потери складываются: 1 + 2 + 4 + 8 + 16 = 31. Ограничение иллюстрирует конечный капитал или лимит стола.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Частые выигрыши и отрицательное ожидание</h2>
+          <div class="equation" data-tex="r=\left(\frac{19}{37}\right)^5\approx3{,}57\%">r=\left(\frac{19}{37}\right)^5\approx3{,}57\%</div>
+<p><i>r</i> – шанс проиграть пять раз подряд. Шанс закончить цикл с прибылью – около <strong>96,43%</strong>.</p>
+<div class="equation" data-tex="E(X)=(+1)(1-r)+(-31)r\approx-0{,}143">E(X)=(+1)(1-r)+(-31)r\approx-0{,}143</div>
+<p>Редкие потери по 31 единице перевешивают частые прибыли по одной.</p>
+        </div>
+        
+        <aside class="notes">Выступающий 1. 19/37 – частота черного или нуля. Степень 5 получается из пяти независимых проигрышей подряд. X – результат всего цикла, а E(X) измеряется в исходных единицах ставки. Для перехода скажите: «Следующее вращение идет по тем же правилам при любой серии. В костях первый бросок может изменить то, какая сумма нужна для выигрыша». Передайте слово.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Два кубика и 36 возможных пар</h2>
+          <div class="dice-columns">
+<div><h3>Сумма 6</h3><p>(1, 5) (2, 4) (3, 3)<br>(4, 2) (5, 1)</p><strong>5 из 36</strong></div>
+<div><h3>Сумма 7</h3><p>(1, 6) (2, 5) (3, 4)<br>(4, 3) (5, 2) (6, 1)</p><strong>6 из 36</strong></div>
+</div>
+<p>Для каждой из 6 граней первого кубика есть 6 граней второго.</p>
+        </div>
+        <p class="annotation">Стандартный craps с двумя честными кубиками. Источники 2 и 6.</p>
+        <aside class="notes">Выступающий 2, 5:00–6:40 вместе со следующими двумя слайдами. Обозначьте первый и второй кубик. Пары (1, 5) и (5, 1) дают одну сумму, но это разные исходы. 6 × 6 = 36. Если кубики честные и независимые, каждая пара равновероятна. Суммы отличаются количеством пар.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Какая сумма появится первой</h2>
+          <ul class="rules"><li><strong>7 или 11</strong> – выигрыш на первом броске</li>
+<li><strong>2, 3 или 12</strong> – проигрыш на первом броске</li>
+<li><strong>4, 5, 6, 8, 9 или 10</strong> – число, которое нужно повторить раньше 7</li></ul>
+<div class="equation" data-tex="P(6\text{ раньше }7\mid\text{установлена }6)=\frac{5}{5+6}=\frac{5}{11}">P(6\text{ раньше }7\mid\text{установлена }6)=\frac{5}{5+6}=\frac{5}{11}</div>
+<p>Остальные суммы оставляют игру в прежнем состоянии.</p>
+        </div>
+        
+        <aside class="notes">Выступающий 2. Если на первом броске установилась шестерка, следующие броски продолжаются до 6 или 7. Среди решающих бросков пять пар дают 6 и шесть пар дают 7. Формально делим 5/36 на сумму 5/36 + 6/36. Вертикальная черта читается как «при условии». Для 4 или 10 получаем 3/9, для 5 или 9 – 4/10.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Как сложить все пути к выигрышу</h2>
+          <p>Умножаем шанс каждого первого исхода на шанс выиграть из него. Складываем по всем случаям.</p>
+<div class="equation" data-tex="P(W)=\frac{8}{36}+2\left(\frac{3}{36}\cdot\frac{3}{9}+\frac{4}{36}\cdot\frac{4}{10}+\frac{5}{36}\cdot\frac{5}{11}\right)">P(W)=\frac{8}{36}+2\left(\frac{3}{36}\cdot\frac{3}{9}+\frac{4}{36}\cdot\frac{4}{10}+\frac{5}{36}\cdot\frac{5}{11}\right)</div>
+<div class="paired"><div><strong>49,29%</strong><span>вероятность выигрыша</span></div><div><strong>1,41%</strong><span>преимущество казино</span></div></div>
+        </div>
+        <p class="annotation">Формула полной вероятности. Случаи определяются первым броском, поэтому они несовместны. Источник 6.</p>
+        <aside class="notes">Выступающий 2. W – выигрыш Pass Line. Первое слагаемое – немедленная победа, шесть пар для 7 и две для 11. Немедленные проигрыши дают нулевой вклад. Покажите один пример: 5/36 – шанс установить шестерку на первом броске, 5/11 – шанс повторить ее раньше 7. Множитель 2 учитывает симметричные пары 4 и 10, 5 и 9, 6 и 8. Сумма равна 244/495. Проигрыш 251/495. При выплатах +1 и −1 ожидание равно −7/495, преимущество около 1,41%.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Блэкджек. Почему 30 карт из 49</h2>
+          <div class="card-context">
+            <div class="card-hand" aria-label="У игрока десятка пик и шестерка червей">
+              <span>Игрок</span>
+              <span class="playing-card" aria-hidden="true"><b>10</b><i>♠</i></span>
+              <span class="playing-card red-card" aria-hidden="true"><b>6</b><i>♥</i></span>
+            </div>
+            <div class="card-hand" aria-label="У дилера открыта пятерка треф, вторая карта закрыта">
+              <span>Дилер</span>
+              <span class="playing-card" aria-hidden="true"><b>5</b><i>♣</i></span>
+              <span class="playing-card card-back" aria-hidden="true"></span>
+            </div>
+          </div>
+<p>У игрока 16 очков. Перебор дают оставшиеся шестерки, семерки, восьмерки, девятки и карты на 10 очков.</p>
+<div class="equation" data-tex="P(\text{перебор}\mid\text{видны }10,6,5)=\frac{3+4+4+4+15}{52-3}=\frac{30}{49}\approx61{,}22\%">P(\text{перебор}\mid\text{видны }10,6,5)=\frac{3+4+4+4+15}{52-3}=\frac{30}{49}\approx61{,}22\%</div>
+        </div>
+        <p class="annotation">Одна колода, кроме указанных карт другой информации о раздаче нет. Источник 3.</p>
+        <aside class="notes">Выступающий 2, 6:40–8:15 вместе со следующим слайдом. Одна колода, 52 карты, видим три. Шестерок осталось три, семерок, восьмерок и девяток по четыре. Карт на 10 очков изначально 16: десятки, валеты, дамы и короли. Видна одна десятка, остается 15. При случайной раздаче и отсутствии другой информации любая неизвестная карта может оказаться следующей. Добор меняет состав колоды.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Одна рука, две разные выплаты</h2>
+          <p>За натуральный блэкджек в первых двух картах часто платят по одному из двух правил.</p>
+<table><thead><tr><th scope="col">Правило</th><th scope="col">Чистая прибыль</th><th scope="col">Всего вернули</th></tr></thead>
+<tbody><tr><th scope="row">3 к 2</th><td>10 × 3/2 = 15</td><td>25</td></tr>
+<tr><th scope="row">6 к 5</th><td>10 × 6/5 = 12</td><td>22</td></tr></tbody></table>
+<p>При той же ставке результат меняется на <strong>3 единицы</strong>.</p>
+        </div>
+        <p class="annotation">Пример относится к выигравшему блэкджеку. Источник 3.</p>
+        <aside class="notes">Выступающий 2. Натуральный блэкджек – туз и карта стоимостью десять в первых двух картах. Ставка 10. Умножаем ее на коэффициент чистой выплаты и отдельно прибавляем возвращенную ставку. Вероятность перебора с предыдущего слайда не решает вопрос о доборе: нужно учитывать возможную руку дилера, доступные действия и правила стола.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Покер. Четыре руки из 2,6 миллиона</h2>
+          <p>Роял-флеш – десятка, валет, дама, король и туз одной масти.</p>
+<div class="equation" data-tex="\binom{52}{5}=\frac{52\cdot51\cdot50\cdot49\cdot48}{5\cdot4\cdot3\cdot2\cdot1}=2\,598\,960">\binom{52}{5}=\frac{52\cdot51\cdot50\cdot49\cdot48}{5\cdot4\cdot3\cdot2\cdot1}=2\,598\,960</div><div class="equation" data-tex="P(\text{роял-флеш})=\frac{4}{2\,598\,960}=\frac{1}{649\,740}">P(\text{роял-флеш})=\frac{4}{2\,598\,960}=\frac{1}{649\,740}</div>
+<p>Для каждой масти есть ровно один подходящий набор.</p>
+        </div>
+        <p class="annotation">Вероятность для пяти равновероятных карт без джокеров и без замены. Источник 4.</p>
+        <aside class="notes">Выступающий 2, 8:15–10:00 вместе с двумя следующими слайдами. В числителе число способов по очереди взять пять карт. Знаменатель убирает повторы, вызванные разным порядком тех же карт. Для расчета выигрыша с произвольной рукой нужны дополнительные сведения о соперниках и правилах раздачи.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Что означает возврат 99,54%</h2>
+          <p>В видеопокере игрок получает пять карт, выбирает, какие оставить, и получает выплату по таблице.</p>
+<div class="equation" data-tex="0{,}9954-1=-0{,}0046">0{,}9954-1=-0{,}0046</div>
+<p>На единицу ставки приходится около 0,9954 единицы средней валовой выплаты.</p>
+<p>За короткую сессию результат может сильно отклоняться от этого среднего.</p>
+        </div>
+        <p class="annotation">99,54% относится к указанной таблице выплат и стратегии. Источники 5, 7 и 8.</p>
+        <aside class="notes">Выступающий 2. Пример 9/6 Jacks or Better при оптимальной игре и полной выплате за роял-флеш. RTP – доля поставленного, возвращаемая выплатами на длинной дистанции. Из валовой выплаты вычитаем поставленную единицу и получаем средний чистый результат около −0,46%. Волатильность характеризует разброс выплат, а вероятность джекпота определяется правилами конкретной игры.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Что решают правила, а что выплаты</h2>
+          <table><thead><tr><th>Пример</th><th>На чем держится расчет</th><th>Средняя потеря</th></tr></thead>
+<tbody><tr><th>Рулетка, красное</th><td>Число секторов</td><td>2,70% / 5,26%</td></tr>
+<tr><th>Craps, Pass Line</th><td>Условие после первого броска</td><td>1,41%</td></tr>
+<tr><th>Блэкджек</th><td>Известные карты и правила стола</td><td>Зависит от стола</td></tr></tbody></table>
+<p class="takeaway">Правила определяют вероятности. Вероятности вместе с выплатами определяют средний результат.</p>
+        </div>
+        <p class="annotation">Проценты относятся к указанным ставкам. Для рулетки сначала приведена европейская версия, затем американская.</p>
+        <aside class="notes">Выступающий 2. Вернитесь к вопросу аудитории. В рулетке прошлые вращения не меняют шанс следующего. В блэкджеке известные карты меняют вероятность добора. В craps первый бросок задает условие выигрыша. Средний денежный результат получается при учете правил выплат. Если аудитория спрашивает о мартингейле, напомните разницу между шансом выиграть цикл и величиной редкого убытка.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Источники по играм</h2>
+          <ol class="sources"><li value="1"><strong>Рулетка и мартингейл</strong> · Wizard of Odds<br><a href="https://wizardofodds.com/games/roulette/basics/">https://wizardofodds.com/games/roulette/basics/</a></li><li value="2"><strong>Правила craps</strong> · Wizard of Vegas<br><a href="https://wizardofvegas.com/guides/craps/">https://wizardofvegas.com/guides/craps/</a></li><li value="3"><strong>Правила блэкджека</strong> · Wizard of Odds<br><a href="https://wizardofodds.com/games/blackjack/basics/">https://wizardofodds.com/games/blackjack/basics/</a></li><li value="4"><strong>Покерные комбинации</strong> · Wikipedia<br><a href="https://en.wikipedia.org/wiki/Poker_probability">https://en.wikipedia.org/wiki/Poker_probability</a></li></ol>
+        </div>
+        
+        <aside class="notes">При вопросах откройте нужную ссылку. Полный список, включая дополнительный материал о волатильности, находится в письменном докладе.</aside>
+      </section>
+      <section>
+        <div class="slide-content">
+          <h2>Источники по расчетам и RTP</h2>
+          <ol class="sources"><li value="5"><strong>Основы видеопокера</strong> · Wizard of Odds<br><a href="https://wizardofodds.com/games/video-poker/basics/">https://wizardofodds.com/games/video-poker/basics/</a></li><li value="6"><strong>Расчет для Pass Line</strong> · Wizard of Odds<br><a href="https://wizardofodds.com/games/craps/appendix/1/">https://wizardofodds.com/games/craps/appendix/1/</a></li><li value="7"><strong>Таблица возврата 9/6 Jacks or Better</strong> · Wizard of Odds<br><a href="https://wizardofodds.com/ask-the-wizard/242/">https://wizardofodds.com/ask-the-wizard/242/</a></li><li value="8"><strong>Долгосрочный RTP автоматов</strong> · Gambling Commission<br><a href="https://www.gamblingcommission.gov.uk/public-and-players/guide/return-to-player-how-much-gaming-machines-payout/">https://www.gamblingcommission.gov.uk/public-and-players/guide/return-to-player-how-much-gaming-machines-payout/</a></li></ol>
+        </div>
+        
+        <aside class="notes">При вопросах откройте нужную ссылку. Полный список, включая дополнительный материал о волатильности, находится в письменном докладе.</aside>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

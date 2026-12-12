@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Математические ловушки азартных игр</title>
+  <link rel="stylesheet" href="assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/reveal/dist/reveal.js"></script>
+  <script defer src="assets/reveal/plugin/notes/notes.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+<section class="title photo" id="s1">
+  <header><h1>Математические ловушки азартных игр</h1></header>
+  <div class="stage"><p class="caption">Как вероятность, ожидание и дистанция работают против игрока</p><p class="author">Барлуков Т.Т. 14222-ДБ</p></div>
+  <footer><span></span><span>01 / 29</span></footer>
+  <aside class="notes">Представьте тему. Предложите посмотреть на азартные игры как на правила, вероятности и выплаты. Назовите цель – показать, почему отдельная партия и длинная серия дают разную картину.</aside>
+</section>
+<section class="thesis photo" id="s2">
+  <header><h2>Почему казино выигрывает на дистанции?</h2></header>
+  <div class="stage"><p class="big ">Где возникает преимущество?</p><p class="caption">Выплата ≠ вероятность. Прошлое ≠ условие. Разброс ≠ среднее.</p></div>
+  <footer><span></span><span>02 / 29</span></footer>
+  <aside class="notes">Спросите зал, достаточно ли знать размер выплаты, чтобы понять, выгодна ли ставка. Подведите к трем составляющим расчета.</aside>
+</section>
+<section class="thesis " id="s3">
+  <header><h2>Из чего складывается игра?</h2></header>
+  <div class="stage"><div class="icon-row"><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="39"/><path d="M60 21V60L92 82"/></svg><span>Вероятность</span></div><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="30" cy="45" r="15"/><circle cx="90" cy="78" r="15"/><path d="M50 37h43l-8-8m8 8-8 8M70 86H26l8-8m-8 8 8 8"/></svg><span>Выплата</span></div><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="22" cy="60" r="11"/><circle cx="50" cy="60" r="11"/><circle cx="78" cy="60" r="11"/><path d="M97 60h21" stroke-dasharray="3 5"/></svg><span>Число ставок</span></div></div><p class="caption">Преимущество заложено в правилах</p></div>
+  <footer><span></span><span>03 / 29</span></footer>
+  <aside class="notes">Отделите шанс исхода от того, сколько он приносит. Число ставок имеет значение для суммарного результата, если вместе с ним растет оборот.</aside>
+</section>
+<section class="formula " id="s4">
+  <header><h2>Математическое ожидание</h2></header>
+  <div class="stage"><div class="math" data-tex="E=\sum(p_i\times x_i)">E=\sum(p_i\times x_i)</div><p class="caption">Средний результат по модели</p><p class="caption">pᵢ – вероятность исхода · xᵢ – результат исхода</p></div>
+  <footer><span></span><span>04 / 29</span></footer>
+  <aside class="notes">Индекс i перебирает возможные исходы, ∑ означает сложение их вкладов. Вес каждого результата в среднем равен его вероятности. При независимых одинаковых повторениях среднее приближается к E.</aside>
+</section>
+<section class="example " id="s5">
+  <header><h2>Пример математического ожидания</h2></header>
+  <div class="stage"><div class="metrics"><div><strong>+2 ₽</strong><span>Орел</span></div><div><strong>−1 ₽</strong><span>Решка</span></div></div><div class="math" data-tex="E=0{,}5\times2+0{,}5\times(-1)=+0{,}5\,\text{₽}">E=0{,}5\times2+0{,}5\times(-1)=+0{,}5\,\text{₽}</div><p class="caption">Честная монета · 50% на исход</p></div>
+  <footer><span></span><span>05 / 29</span></footer>
+  <aside class="notes">Здесь числа описывают чистый результат. Два исхода равновероятны. Взвешиваем плюс два и минус один с одинаковыми весами. Ожидание положительно, хотя выпадение решки дает убыток.</aside>
+</section>
+<section class="thesis photo" id="s6">
+  <header><h2>Преимущество казино</h2></header>
+  <div class="stage"><p class="big ">Ожидаемая потеря игрока на единицу ставки</p><p class="caption">Заложено в правилах · проявляется на дистанции</p></div>
+  <footer><span></span><span>06 / 29</span></footer>
+  <aside class="notes">Преимущество казино выражаем положительной долей ставки, когда ожидаемый чистый результат игрока отрицательный. Результат одной партии при этом может быть положительным.</aside>
+</section>
+<section class="example " id="s7">
+  <header><h2>Как зарабатывает казино?</h2></header>
+  <div class="stage"><p class="big gold">27 ₽</p><p class="caption">1 000 ₽ ставок × 2,70%</p><p class="caption">Ожидаемая прибыль казино</p></div>
+  <footer><span></span><span>07 / 29</span></footer>
+  <aside class="notes">Оборот – сумма ставок. Умножаем одну тысячу рублей оборота на 2,70 процента и получаем 27 рублей ожидаемой прибыли. Это среднее по модели.</aside>
+</section>
+<section class="formula photo" id="s8">
+  <header><h2>Ловушка №1. Выплата ≠ вероятность</h2></header>
+  <div class="stage"><div class="math" data-tex="1:1\quad\longrightarrow\quad 50\%">1:1\quad\longrightarrow\quad 50\%</div><p class="caption">Шанс безубыточности при равной выплате</p></div>
+  <footer><span>Ловушка 1</span><span>08 / 29</span></footer>
+  <aside class="notes">Плюс одна ставка при выигрыше и минус одна при проигрыше уравновешиваются при 50 процентах. Реальный шанс красного вычислим по секторам.</aside>
+</section>
+<section class="example " id="s9">
+  <header><h2>Всего один сектор меняет все</h2></header>
+  <div class="stage"><div class="split"><div><div class="metrics"><div><strong>18</strong><span>красных</span></div><div><strong>18</strong><span>черных</span></div><div><strong>1</strong><span>зеленый Ноль</span></div></div></div><div class="art"><svg viewBox="0 0 560 560" class="wheel" role="img" aria-label="37 секторов. 18 красных, 18 черных и один зеленый сектор Ноль"><circle cx="280" cy="280" r="248" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M280 280 L260.92 55.81 A225 225 0 0 1 299.08 55.81 Z" fill="#1F7A4D" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L299.08 55.81 A225 225 0 0 1 336.70 62.26 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L336.70 62.26 A225 225 0 0 1 372.68 74.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L372.68 74.97 A225 225 0 0 1 405.99 93.59 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L405.99 93.59 A225 225 0 0 1 435.69 117.56 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L435.69 117.56 A225 225 0 0 1 460.90 146.21 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L460.90 146.21 A225 225 0 0 1 480.91 178.70 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L480.91 178.70 A225 225 0 0 1 495.14 214.11 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L495.14 214.11 A225 225 0 0 1 503.18 251.42 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L503.18 251.42 A225 225 0 0 1 504.80 289.55 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L504.80 289.55 A225 225 0 0 1 499.95 327.40 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L499.95 327.40 A225 225 0 0 1 488.78 363.89 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L488.78 363.89 A225 225 0 0 1 471.59 397.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L471.59 397.97 A225 225 0 0 1 448.90 428.65 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L448.90 428.65 A225 225 0 0 1 421.35 455.06 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L421.35 455.06 A225 225 0 0 1 389.73 476.43 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L389.73 476.43 A225 225 0 0 1 354.96 492.15 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L354.96 492.15 A225 225 0 0 1 318.03 501.76 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L318.03 501.76 A225 225 0 0 1 280.00 505.00 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L280.00 505.00 A225 225 0 0 1 241.97 501.76 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L241.97 501.76 A225 225 0 0 1 205.04 492.15 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L205.04 492.15 A225 225 0 0 1 170.27 476.43 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L170.27 476.43 A225 225 0 0 1 138.65 455.06 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L138.65 455.06 A225 225 0 0 1 111.10 428.65 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L111.10 428.65 A225 225 0 0 1 88.41 397.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L88.41 397.97 A225 225 0 0 1 71.22 363.89 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L71.22 363.89 A225 225 0 0 1 60.05 327.40 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L60.05 327.40 A225 225 0 0 1 55.20 289.55 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L55.20 289.55 A225 225 0 0 1 56.82 251.42 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L56.82 251.42 A225 225 0 0 1 64.86 214.11 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L64.86 214.11 A225 225 0 0 1 79.09 178.70 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L79.09 178.70 A225 225 0 0 1 99.10 146.21 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L99.10 146.21 A225 225 0 0 1 124.31 117.56 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L124.31 117.56 A225 225 0 0 1 154.01 93.59 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L154.01 93.59 A225 225 0 0 1 187.32 74.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L187.32 74.97 A225 225 0 0 1 223.30 62.26 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L223.30 62.26 A225 225 0 0 1 260.92 55.81 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><circle cx="280" cy="280" r="126" fill="#141418" stroke="#D4AF37" stroke-width="3"/><text x="280" y="294" text-anchor="middle" fill="#F5F1E8" font-size="54">37</text><circle cx="280" cy="86" r="6" fill="#F5F1E8"/></svg></div></div></div>
+  <footer><span>Ловушка 1</span><span>09 / 29</span></footer>
+  <aside class="notes">У европейского колеса 37 равновероятных секторов. Для ставки на красное и черное, и Ноль дают проигрыш. Схема передает число и цвета секторов.</aside>
+</section>
+<section class="example " id="s10">
+  <header><h2>Реальные вероятности</h2></header>
+  <div class="stage"><div class="split"><div><div class="metrics"><div><strong>48,65%</strong><span>Красное</span></div><div><strong>48,65%</strong><span>Черное</span></div><div><strong>2,70%</strong><span>Ноль</span></div></div><p class="caption">Преимущество казино – 2,70%</p></div><div class="art"><div class="pie" role="img" aria-label="Красное 48,65 процента, черное 48,65 процента, Ноль 2,70 процента"></div></div></div></div>
+  <footer><span>Ловушка 1</span><span>10 / 29</span></footer>
+  <aside class="notes">Поделите число секторов каждого цвета на 37. Проценты округлены до двух знаков. Преимущество 2,70 процента относится к стандартной ставке на красное.</aside>
+</section>
+<section class="example " id="s11">
+  <header><h2>Откуда берется минус</h2></header>
+  <div class="stage"><div class="math" data-tex="E=\frac{18}{37}\times(+1)+\frac{19}{37}\times(-1)=\color{#f46c7f}{-\frac{1}{37}\approx-2{,}70\%}">E=\frac{18}{37}\times(+1)+\frac{19}{37}\times(-1)=\color{#f46c7f}{-\frac{1}{37}\approx-2{,}70\%}</div><p class="caption">18/37 – выигрыш · 19/37 – проигрыш</p><p class="caption">19/37 = 18/37 + 1/37 ≈ 51,35%</p></div>
+  <footer><span>Ловушка 1</span><span>11 / 29</span></footer>
+  <aside class="notes">Чистый выигрыш и проигрыш выражены в долях ставки. Проигрыш включает черное и Ноль. Сумма вкладов дает минус одну тридцать седьмую.</aside>
+</section>
+<section class="formula " id="s12">
+  <header><h2>Ловушка №2. Прошлое не входит в формулу</h2></header>
+  <div class="stage"><div class="math" data-tex="P(A\mid B)=P(A)">P(A\mid B)=P(A)</div><div class="series" aria-label="Пять красных исходов"><i></i><i></i><i></i><i></i><i></i></div><p class="caption">При независимости A и B</p></div>
+  <footer><span>Ловушка 2</span><span>12 / 29</span></footer>
+  <aside class="notes">A – красное на следующем вращении, B – уже наблюдавшаяся серия. Черта читается как «при условии». Равенство выполняется для независимых событий, если P(B) положительна.</aside>
+</section>
+<section class="example " id="s13">
+  <header><h2>Серия как произведение</h2></header>
+  <div class="stage"><div class="series" aria-label="Пять красных исходов"><i></i> <span>×</span> <i></i> <span>×</span> <i></i> <span>×</span> <i></i> <span>×</span> <i></i></div><div class="math" data-tex="P(\text{пять красных подряд})=\left(\frac{18}{37}\right)^5">P(\text{пять красных подряд})=\left(\frac{18}{37}\right)^5</div><p class="caption">Пять независимых вращений</p></div>
+  <footer><span>Ловушка 2</span><span>13 / 29</span></footer>
+  <aside class="notes">Вероятность всей серии – произведение пяти одинаковых вероятностей. Когда серия уже произошла, для следующего вращения снова используется 18/37.</aside>
+</section>
+<section class="question " id="s14">
+  <header><p class="badge">Вопрос 1</p><h2>Чему равна вероятность в шестой раз?</h2></header>
+  <div class="stage"><div class="split"><div><p class="caption">Пять раз подряд выпало красное.</p><ul class="choices"><li>А · Черное: &gt; 48,65%</li><li>Б · Красное: &gt; 48,65%</li><li>В · Оба цвета: 48,65% · Ноль: 2,70%</li></ul></div><div class="art"><svg viewBox="0 0 560 560" class="wheel" role="img" aria-label="37 секторов. 18 красных, 18 черных и один зеленый сектор Ноль"><circle cx="280" cy="280" r="248" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M280 280 L260.92 55.81 A225 225 0 0 1 299.08 55.81 Z" fill="#1F7A4D" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L299.08 55.81 A225 225 0 0 1 336.70 62.26 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L336.70 62.26 A225 225 0 0 1 372.68 74.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L372.68 74.97 A225 225 0 0 1 405.99 93.59 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L405.99 93.59 A225 225 0 0 1 435.69 117.56 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L435.69 117.56 A225 225 0 0 1 460.90 146.21 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L460.90 146.21 A225 225 0 0 1 480.91 178.70 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L480.91 178.70 A225 225 0 0 1 495.14 214.11 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L495.14 214.11 A225 225 0 0 1 503.18 251.42 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L503.18 251.42 A225 225 0 0 1 504.80 289.55 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L504.80 289.55 A225 225 0 0 1 499.95 327.40 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L499.95 327.40 A225 225 0 0 1 488.78 363.89 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L488.78 363.89 A225 225 0 0 1 471.59 397.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L471.59 397.97 A225 225 0 0 1 448.90 428.65 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L448.90 428.65 A225 225 0 0 1 421.35 455.06 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L421.35 455.06 A225 225 0 0 1 389.73 476.43 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L389.73 476.43 A225 225 0 0 1 354.96 492.15 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L354.96 492.15 A225 225 0 0 1 318.03 501.76 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L318.03 501.76 A225 225 0 0 1 280.00 505.00 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L280.00 505.00 A225 225 0 0 1 241.97 501.76 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L241.97 501.76 A225 225 0 0 1 205.04 492.15 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L205.04 492.15 A225 225 0 0 1 170.27 476.43 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L170.27 476.43 A225 225 0 0 1 138.65 455.06 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L138.65 455.06 A225 225 0 0 1 111.10 428.65 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L111.10 428.65 A225 225 0 0 1 88.41 397.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L88.41 397.97 A225 225 0 0 1 71.22 363.89 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L71.22 363.89 A225 225 0 0 1 60.05 327.40 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L60.05 327.40 A225 225 0 0 1 55.20 289.55 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L55.20 289.55 A225 225 0 0 1 56.82 251.42 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L56.82 251.42 A225 225 0 0 1 64.86 214.11 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L64.86 214.11 A225 225 0 0 1 79.09 178.70 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L79.09 178.70 A225 225 0 0 1 99.10 146.21 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L99.10 146.21 A225 225 0 0 1 124.31 117.56 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L124.31 117.56 A225 225 0 0 1 154.01 93.59 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L154.01 93.59 A225 225 0 0 1 187.32 74.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L187.32 74.97 A225 225 0 0 1 223.30 62.26 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L223.30 62.26 A225 225 0 0 1 260.92 55.81 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><circle cx="280" cy="280" r="126" fill="#141418" stroke="#D4AF37" stroke-width="3"/><text x="280" y="294" text-anchor="middle" fill="#F5F1E8" font-size="54">37</text><circle cx="280" cy="86" r="6" fill="#F5F1E8"/></svg><div class="series" aria-label="Пять красных исходов"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+  <footer><span>Ловушка 2</span><span>14 / 29</span></footer>
+  <aside class="notes">Дайте аудитории несколько секунд. Попросите выбрать один вариант и подумать, влияет ли серия на следующее вращение.</aside>
+</section>
+<section class="answer " id="s15">
+  <header><p class="badge">Ответ 1</p><h2>Правильный ответ – В</h2></header>
+  <div class="stage"><div class="split"><div><div class="math" data-tex="P(\text{красное}\mid B)=P(\text{красное})=\frac{18}{37}">P(\text{красное}\mid B)=P(\text{красное})=\frac{18}{37}</div><p class="caption">Красное 48,65% · Черное 48,65% · Ноль 2,70%</p></div><div class="art"><svg viewBox="0 0 560 560" class="wheel" role="img" aria-label="37 секторов. 18 красных, 18 черных и один зеленый сектор Ноль"><circle cx="280" cy="280" r="248" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M280 280 L260.92 55.81 A225 225 0 0 1 299.08 55.81 Z" fill="#1F7A4D" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L299.08 55.81 A225 225 0 0 1 336.70 62.26 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L336.70 62.26 A225 225 0 0 1 372.68 74.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L372.68 74.97 A225 225 0 0 1 405.99 93.59 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L405.99 93.59 A225 225 0 0 1 435.69 117.56 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L435.69 117.56 A225 225 0 0 1 460.90 146.21 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L460.90 146.21 A225 225 0 0 1 480.91 178.70 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L480.91 178.70 A225 225 0 0 1 495.14 214.11 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L495.14 214.11 A225 225 0 0 1 503.18 251.42 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L503.18 251.42 A225 225 0 0 1 504.80 289.55 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L504.80 289.55 A225 225 0 0 1 499.95 327.40 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L499.95 327.40 A225 225 0 0 1 488.78 363.89 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L488.78 363.89 A225 225 0 0 1 471.59 397.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L471.59 397.97 A225 225 0 0 1 448.90 428.65 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L448.90 428.65 A225 225 0 0 1 421.35 455.06 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L421.35 455.06 A225 225 0 0 1 389.73 476.43 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L389.73 476.43 A225 225 0 0 1 354.96 492.15 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L354.96 492.15 A225 225 0 0 1 318.03 501.76 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L318.03 501.76 A225 225 0 0 1 280.00 505.00 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L280.00 505.00 A225 225 0 0 1 241.97 501.76 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L241.97 501.76 A225 225 0 0 1 205.04 492.15 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L205.04 492.15 A225 225 0 0 1 170.27 476.43 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L170.27 476.43 A225 225 0 0 1 138.65 455.06 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L138.65 455.06 A225 225 0 0 1 111.10 428.65 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L111.10 428.65 A225 225 0 0 1 88.41 397.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L88.41 397.97 A225 225 0 0 1 71.22 363.89 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L71.22 363.89 A225 225 0 0 1 60.05 327.40 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L60.05 327.40 A225 225 0 0 1 55.20 289.55 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L55.20 289.55 A225 225 0 0 1 56.82 251.42 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L56.82 251.42 A225 225 0 0 1 64.86 214.11 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L64.86 214.11 A225 225 0 0 1 79.09 178.70 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L79.09 178.70 A225 225 0 0 1 99.10 146.21 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L99.10 146.21 A225 225 0 0 1 124.31 117.56 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L124.31 117.56 A225 225 0 0 1 154.01 93.59 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L154.01 93.59 A225 225 0 0 1 187.32 74.97 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L187.32 74.97 A225 225 0 0 1 223.30 62.26 Z" fill="#C8102E" stroke="#0B0C10" stroke-width="2"/><path d="M280 280 L223.30 62.26 A225 225 0 0 1 260.92 55.81 Z" fill="#29282d" stroke="#0B0C10" stroke-width="2"/><circle cx="280" cy="280" r="126" fill="#141418" stroke="#D4AF37" stroke-width="3"/><text x="280" y="294" text-anchor="middle" fill="#F5F1E8" font-size="54">37</text><circle cx="280" cy="86" r="6" fill="#F5F1E8"/></svg><div class="series" aria-label="Пять красных исходов"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+  <footer><span>Ловушка 2</span><span>15 / 29</span></footer>
+  <aside class="notes">B – пять красных подряд. Вероятности следующего вращения остались теми же. Формула серии на прошлом слайде отвечает на другой вопрос.</aside>
+</section>
+<section class="formula " id="s16">
+  <header><h2>Ловушка №3. Разброс ≠ среднее</h2></header>
+  <div class="stage"><div class="math" data-tex="\operatorname{D}(X)=E\big[(X-E(X))^2\big]">\operatorname{D}(X)=E\big[(X-E(X))^2\big]</div><p class="caption">Дисперсия измеряет разброс результатов</p></div>
+  <footer><span>Ловушка 3</span><span>16 / 29</span></footer>
+  <aside class="notes">X – чистый результат, E(X) – его среднее. Из результата вычитаем среднее, возводим разницу в квадрат и берем ее ожидание. Выигрыш отдельной ставки возможен при отрицательном среднем.</aside>
+</section>
+<section class="example " id="s17">
+  <header><h2>Одинаковая выплата</h2></header>
+  <div class="stage"><div class="reel-set" role="img" aria-label="Два состояния барабанов: три разных символа и два совпадающих"><div><i>◇</i><i>○</i><i>△</i></div><div><i>◇</i><i>◇</i><i>△</i></div></div><p class="caption">Обычный проигрыш · Почти выигрыш</p><p class="big gold">0 ₽</p></div>
+  <footer><span>Ловушка 3</span><span>17 / 29</span></footer>
+  <aside class="notes">Покажите два исхода без выплаты. При одинаковой ставке их чистый результат тоже одинаков. Оба исхода можно объединить в одну категорию при расчете ожидания.</aside>
+</section>
+<section class="question " id="s18">
+  <header><p class="badge">Вопрос 2</p><h2>Что меняет ожидание?</h2></header>
+  <div class="stage"><div class="split"><div><p class="caption">В этой игре оба исхода дают 0 ₽.</p><ul class="choices"><li>А · Почти выигрыш уменьшает потери</li><li>Б · Ни один: выплата одинакова</li></ul></div><div class="art"><div class="reel-set" role="img" aria-label="Два состояния барабанов: три разных символа и два совпадающих"><div><i>◇</i><i>○</i><i>△</i></div><div><i>◇</i><i>◇</i><i>△</i></div></div></div></div></div>
+  <footer><span>Ловушка 3</span><span>18 / 29</span></footer>
+  <aside class="notes">Спросите, отличается ли результат для игрока с учетом одинакового размера ставки. Дайте паузу.</aside>
+</section>
+<section class="answer " id="s19">
+  <header><p class="badge">Ответ 2</p><h2>Правильный ответ – Б</h2></header>
+  <div class="stage"><div class="split"><div><p class="big gold">0 ₽ = 0 ₽</p><p class="caption">Одинаковая выплата · одинаковый чистый результат</p></div><div class="art"><div class="reel-set" role="img" aria-label="Два состояния барабанов: три разных символа и два совпадающих"><div><i>◇</i><i>○</i><i>△</i></div><div><i>◇</i><i>◇</i><i>△</i></div></div></div></div></div>
+  <footer><span>Ловушка 3</span><span>19 / 29</span></footer>
+  <aside class="notes">В терминах выплаты оба исхода дают ноль. В терминах чистого результата оба означают потерю той же ставки. У отдельных исходов могут быть разные вероятности, поэтому их взвешенные вклады в чистое ожидание могут различаться. При независимых запусках ожидание следующего не изменилось.</aside>
+</section>
+<section class="example " id="s20">
+  <header><h2>Разброс вокруг среднего</h2></header>
+  <div class="stage"><svg viewBox="0 0 800 260" role="img" aria-label="Схематические точки суммарного результата вокруг нисходящей прямой ожидания"><path d="M24 24L775 228" stroke="#D4AF37" stroke-width="3" fill="none"/><circle cx="35" cy="36" r="6" fill="#F5F1E8"/><circle cx="90" cy="72" r="6" fill="#F5F1E8"/><circle cx="150" cy="41" r="6" fill="#F5F1E8"/><circle cx="212" cy="108" r="6" fill="#F5F1E8"/><circle cx="275" cy="74" r="6" fill="#F5F1E8"/><circle cx="333" cy="132" r="6" fill="#F5F1E8"/><circle cx="391" cy="99" r="6" fill="#F5F1E8"/><circle cx="450" cy="164" r="6" fill="#F5F1E8"/><circle cx="515" cy="150" r="6" fill="#F5F1E8"/><circle cx="568" cy="182" r="6" fill="#F5F1E8"/><circle cx="626" cy="162" r="6" fill="#F5F1E8"/><circle cx="685" cy="201" r="6" fill="#F5F1E8"/><circle cx="748" cy="211" r="6" fill="#F5F1E8"/></svg><p class="caption">Дисперсия · колебания вокруг среднего</p></div>
+  <footer><span>Ловушка 3</span><span>20 / 29</span></footer>
+  <aside class="notes">На схеме горизонтальное направление – рост числа одинаковых независимых ставок, вертикальное – суммарный результат. Линия показывает ожидание суммы. При таких условиях типичный разброс суммы растет медленнее ее ожидаемого убытка. Точки иллюстративные.</aside>
+</section>
+<section class="example " id="s21">
+  <header><h2>Можно ли изменить знак E?</h2></header>
+  <div class="stage"><div class="split"><div><p class="caption">Базовая стратегия при заданных правилах</p><ul class="choices"><li>Взять карту</li><li>Остановиться</li><li>Удвоить ставку</li><li>Разделить пару</li></ul><div class="math" data-tex="\text{Снизить }|E|\;\ne\;\text{ сменить знак }E">\text{Снизить }|E|\;\ne\;\text{ сменить знак }E</div></div><div class="art"><div class="cards" role="img" aria-label="Туз пик и дама червей"><div>Т<span>♠</span></div><div>Д<span>♥</span></div></div></div></div></div>
+  <footer><span>Ловушка 3</span><span>21 / 29</span></footer>
+  <aside class="notes">Представьте стол, на котором даже при базовой стратегии преимущество остается у казино. Выбор лучшего действия может повысить ожидание игрока. Существование лучшего действия еще не означает, что оно дает положительное ожидание.</aside>
+</section>
+<section class="question " id="s22">
+  <header><p class="badge">Вопрос 3</p><h2>Станет ли E неотрицательным?</h2></header>
+  <div class="stage"><div class="split"><div><p class="caption">У стола есть преимущество даже при базовой стратегии.</p><ul class="choices"><li>А · Да, E ≥ 0</li><li>Б · Нет, E &lt; 0</li></ul></div><div class="art"><div class="cards" role="img" aria-label="Туз пик и дама червей"><div>Т<span>♠</span></div><div>Д<span>♥</span></div></div></div></div></div>
+  <footer><span>Ловушка 3</span><span>22 / 29</span></footer>
+  <aside class="notes">Вопрос относится к указанным правилам стола и базовой стратегии. Дайте аудитории время. Уточните, что обсуждается среднее всей игры.</aside>
+</section>
+<section class="answer " id="s23">
+  <header><p class="badge">Ответ 3</p><h2>Правильный ответ – Б</h2></header>
+  <div class="stage"><div class="split"><div><p class="big ">Знак ожидания сохраняется</p><p class="caption">При заданных правилах · отдельные победы возможны</p></div><div class="art"><div class="cards" role="img" aria-label="Туз пик и дама червей"><div>Т<span>♠</span></div><div>Д<span>♥</span></div></div></div></div></div>
+  <footer><span>Ловушка 3</span><span>23 / 29</span></footer>
+  <aside class="notes">Если базовая стратегия дает отрицательное ожидание в указанном варианте игры, оптимизация решений в рамках этой стратегии не превращает его в положительное. Результат каждой отдельной руки может отличаться.</aside>
+</section>
+<section class="formula " id="s24">
+  <header><h2>Ловушка №4. Ожидания складываются</h2></header>
+  <div class="stage"><div class="math" data-tex="E(S_1+\dots+S_n)=E(S_1)+\dots+E(S_n)">E(S_1+\dots+S_n)=E(S_1)+\dots+E(S_n)</div><p class="caption">Линейность математического ожидания</p></div>
+  <footer><span>Ловушка 4</span><span>24 / 29</span></footer>
+  <aside class="notes">S₁, …, Sₙ – чистые результаты отдельных ставок. Ожидание суммы равно сумме ожиданий, если они существуют. Независимость для этого равенства не требуется. При фиксированном преимуществе масштаб потерь связан с оборотом.</aside>
+</section>
+<section class="example " id="s25">
+  <header><h2>Как растут ожидаемые потери</h2></header>
+  <div class="stage"><div class="bars"><div><span>1 000 ₽ ставок</span><i style="--width:10%"></i><strong>27 ₽</strong></div><div><span>5 000 ₽ ставок</span><i style="--width:50%"></i><strong>135 ₽</strong></div><div><span>10 000 ₽ ставок</span><i style="--width:100%"></i><strong>270 ₽</strong></div></div><p class="caption">Европейская рулетка · преимущество 2,70%</p></div>
+  <footer><span>Ловушка 4</span><span>25 / 29</span></footer>
+  <aside class="notes">Каждую сумму оборота умножьте на 2,70 процента. Ожидаемые потери 27, 135 и 270 рублей. При том же обороте одно лишь дробление суммы на большее число ставок этого среднего не увеличивает.</aside>
+</section>
+<section class="example " id="s26">
+  <header><h2>Что происходит на длинной дистанции?</h2></header>
+  <div class="stage"><svg viewBox="0 0 800 260" role="img" aria-label="Схематическое приближение среднего результата к линии ожидания"><path d="M23 130H776" stroke="#D4AF37" stroke-width="3" fill="none"/><circle cx="29" cy="38" r="6" fill="#F5F1E8"/><circle cx="77" cy="210" r="6" fill="#F5F1E8"/><circle cx="125" cy="73" r="6" fill="#F5F1E8"/><circle cx="174" cy="158" r="6" fill="#F5F1E8"/><circle cx="222" cy="116" r="6" fill="#F5F1E8"/><circle cx="270" cy="147" r="6" fill="#F5F1E8"/><circle cx="318" cy="111" r="6" fill="#F5F1E8"/><circle cx="367" cy="137" r="6" fill="#F5F1E8"/><circle cx="415" cy="120" r="6" fill="#F5F1E8"/><circle cx="463" cy="135" r="6" fill="#F5F1E8"/><circle cx="512" cy="124" r="6" fill="#F5F1E8"/><circle cx="560" cy="132" r="6" fill="#F5F1E8"/><circle cx="608" cy="126" r="6" fill="#F5F1E8"/><circle cx="657" cy="131" r="6" fill="#F5F1E8"/><circle cx="705" cy="127" r="6" fill="#F5F1E8"/><circle cx="754" cy="130" r="6" fill="#F5F1E8"/></svg><p class="big ">Среднее → E</p></div>
+  <footer><span>Ловушка 4</span><span>26 / 29</span></footer>
+  <aside class="notes">При независимых испытаниях с одинаковым распределением и конечным ожиданием среднее приближается к E по мере роста числа наблюдений. Индивидуальные ставки сохраняют свой разброс. Здесь показана схема, без эмпирических данных.</aside>
+</section>
+<section class="question " id="s27">
+  <header><p class="badge">Вопрос 4</p><h2>Что выгоднее казино?</h2></header>
+  <div class="stage"><div class="split"><div><p class="caption">Размер каждой ставки одинаков.</p><ul class="choices"><li>А · Одна ставка</li><li>Б · Много ставок</li></ul></div><div class="art"><div class="chip-set" aria-hidden="true"><div><i></i></div><div><i></i><i></i><i></i></div></div></div></div></div>
+  <footer><span>Ловушка 4</span><span>27 / 29</span></footer>
+  <aside class="notes">В обоих вариантах одинаковы размер и условия отдельной ставки. Предложите сравнить оборот, прежде чем выбрать ответ.</aside>
+</section>
+<section class="answer " id="s28">
+  <header><p class="badge">Ответ 4</p><h2>Правильный ответ – Б</h2></header>
+  <div class="stage"><div class="split"><div><p class="big ">Больше оборот – выше ожидаемая прибыль</p><p class="caption">Число ставок → оборот → ожидание</p></div><div class="art"><div class="chip-set" aria-hidden="true"><div><i></i></div><div><i></i><i></i><i></i></div></div></div></div></div>
+  <footer><span>Ловушка 4</span><span>28 / 29</span></footer>
+  <aside class="notes">При одинаковом размере ставки и одинаковом положительном преимуществе казино много ставок дает больший оборот и больший ожидаемый доход. Линейность позволяет сложить ожидания отдельных ставок.</aside>
+</section>
+<section class="final photo" id="s29">
+  <header><h2>Кто выигрывает на дистанции?</h2></header>
+  <div class="stage"><p class="big ">Без ставки нет ожидаемой потери</p><div class="math" data-tex="E=0">E=0</div><p class="caption">Выплата · независимость · дисперсия · линейность</p><p class="caption">Спасибо за внимание!</p></div>
+  <footer><span></span><span>29 / 29</span></footer>
+  <aside class="notes">Подведите четыре итога. Выплата вместе с шансом определяет знак ожидания. При независимости прошлое не меняет следующий шанс. Дисперсия объясняет разброс отдельных результатов. Линейность связывает оборот с ожидаемыми потерями.</aside>
+</section>
+    </div>
+  </div>
+</body>
+</html>

@@ -249,3 +249,17 @@ body { background: white; }
 }
 .reveal .discussion h2 { margin-bottom: 26px; }
 .discussion .bet-pair, .discussion .dice-pair { margin: 22px 0 25px; }
+
+.reveal .lesson .discussion-label { margin-bottom: 12px; }
+.reveal .lesson:has(.discussion-label) h2 { margin-bottom: 24px; }
+.reveal .threshold-pair strong { font-size: 41px; }
+.spread-rows { margin: 24px 0; border-top: 2px solid var(--line); }
+.spread-rows > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 2px solid var(--line);
+}
+.spread-rows strong { color: var(--blue); }

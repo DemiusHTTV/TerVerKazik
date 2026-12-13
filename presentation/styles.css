@@ -240,3 +240,12 @@ body { background: white; }
   from { opacity: 0; transform: translate(32px, -20px) rotate(12deg) scale(.9); }
   to { opacity: 1; transform: translate(0) rotate(0) scale(1); }
 }
+
+.reveal .discussion-label {
+  margin-bottom: 12px;
+  color: var(--blue);
+  font: 22px/1.3 "Noto Sans", sans-serif;
+  font-weight: 700;
+}
+.reveal .discussion h2 { margin-bottom: 26px; }
+.discussion .bet-pair, .discussion .dice-pair { margin: 22px 0 25px; }
